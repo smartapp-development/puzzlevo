@@ -1,43 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class MainScreen extends StatelessWidget {
   const MainScreen({super.key});
 
-  Future<void> _openPrivacyPolicy(BuildContext context) async {
-    final Uri url = Uri.parse(
-      'https://smartapp-development.github.io/puzzlevo-privacy-policy/',
+  void _showPrivacyPolicyDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: const Text('Privacy Policy'),
+        content: const Text(
+          'View our privacy policy at:\n'
+          'https://smartapp-development.github.io/puzzlevo-privacy-policy/',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: const Text('Close'),
+          ),
+        ],
+      ),
     );
-
-    try {
-      // Don't gate on canLaunchUrl() for https links — on Android 11+ it
-      // can incorrectly return false unless package-visibility <queries>
-      // are declared in AndroidManifest.xml. Just attempt the launch and
-      // catch the failure instead.
-      final bool launched = await launchUrl(
-        url,
-        mode: LaunchMode.externalApplication,
-      );
-
-      if (!launched && context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Could not open privacy policy'),
-            duration: Duration(seconds: 2),
-          ),
-        );
-      }
-    } catch (e) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Could not open privacy policy'),
-            duration: Duration(seconds: 2),
-          ),
-        );
-      }
-    }
   }
 
   @override
@@ -134,7 +117,7 @@ class MainScreen extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               GestureDetector(
-                onTap: () => _openPrivacyPolicy(context),
+                onTap: () => _showPrivacyPolicyDialog(context),
                 child: Text(
                   'Privacy Policy',
                   style: GoogleFonts.inter(

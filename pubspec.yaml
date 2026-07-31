@@ -1,7 +1,7 @@
 name: puzzlevo
 description: "Puzzlevo - 5 classic puzzle games in one app"
 publish_to: 'none'
-version: 2.0.0+20
+version: 2.0.4+24
 
 environment:
   sdk: '>=3.0.0 <4.0.0'
@@ -15,9 +15,6 @@ dependencies:
   
   # Google Fonts
   google_fonts: ^6.1.0
-  
-  # URL Launcher (for Privacy Policy)
-  url_launcher: ^6.2.0
   
   # Cupertino Icons
   cupertino_icons: ^1.0.6
